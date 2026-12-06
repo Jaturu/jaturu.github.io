@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaturu: open source Helm charts, container images and Kubernetes tools</title>
+<meta name="description" content="Open source projects by Jaturu: hardened Helm charts and container images for BookStack and GLPI, minimal Wolfi images for MongoDB and Java, an SSO bridge for UniFi OS Server and TP-Link Omada controller tools.">
+<link rel="canonical" href="https://jaturu.github.io/">
+<meta name="google-site-verification" content="hiE8d5JAT465GRCOCPx09RrtuD-ba5_QpBrNnCL6gpo">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaturu.github.io/">
+<meta property="og:title" content="Jaturu: open source Helm charts, container images and Kubernetes tools">
+<meta property="og:description" content="Hardened Helm charts and container images for BookStack and GLPI, minimal Wolfi images for MongoDB and Java, an SSO bridge for UniFi OS Server and TP-Link Omada controller tools.">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05060f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233b3591'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'%3EJ%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Jaturu open source projects",
+  "url": "https://jaturu.github.io/",
+  "author": {"@type": "Organization", "name": "Jaturu", "url": "https://github.com/Jaturu"},
+  "hasPart": [
+    {"@type": "SoftwareSourceCode", "name": "bookstack-helm", "codeRepository": "https://github.com/Jaturu/bookstack-helm", "description": "Helm chart and container image for BookStack on Kubernetes"},
+    {"@type": "SoftwareSourceCode", "name": "glpi-helm", "codeRepository": "https://github.com/Jaturu/glpi-helm", "description": "Helm chart and container image for GLPI on Kubernetes"},
+    {"@type": "SoftwareSourceCode", "name": "phantasma", "codeRepository": "https://github.com/Jaturu/phantasma", "description": "Single sign-on bridge for apps without OpenID Connect, including UniFi OS Server"},
+    {"@type": "SoftwareSourceCode", "name": "phantasma-helm", "codeRepository": "https://github.com/Jaturu/phantasma-helm", "description": "Helm chart for phantasma"},
+    {"@type": "SoftwareSourceCode", "name": "mongodb-wolfi", "codeRepository": "https://github.com/Jaturu/mongodb-wolfi", "description": "MongoDB 8.0 and 9.0 built from source as Wolfi apk packages"},
+    {"@type": "SoftwareSourceCode", "name": "wolfi-images", "codeRepository": "https://github.com/Jaturu/wolfi-images", "description": "Minimal Wolfi container images for MongoDB, mongosh and OpenJDK 21, with a Helm chart for mongod"},
+    {"@type": "SoftwareSourceCode", "name": "omada-controller-builder", "codeRepository": "https://github.com/Jaturu/omada-controller-builder", "description": "Minimal signed container image of the TP-Link Omada SDN Controller"},
+    {"@type": "SoftwareSourceCode", "name": "omada-release-watch", "codeRepository": "https://github.com/Jaturu/omada-release-watch", "description": "Command line tool to query and fetch TP-Link Omada controller releases"}
+  ]
+}
+</script>
+<style>
+:root {
+  --bg: #05060f; --fg: #e4e5ee; --muted: #9a9db3; --faint: #6c6f88;
+  --card: rgba(20, 21, 40, .6); --line: rgba(140, 140, 220, .14);
+  --accent: #9aa8ff; --accent2: #c39bff; --code: rgba(120, 120, 200, .16);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--fg); background: var(--bg); min-height: 100vh;
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 45% 40% at 10% 90%, rgba(60, 48, 170, .45), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 90% 10%, rgba(110, 55, 170, .28), transparent 70%),
+    radial-gradient(ellipse 30% 30% at 80% 80%, rgba(30, 80, 170, .2), transparent 70%);
+  animation: drift 40s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(-4%, 3%) rotate(6deg); }
+}
+main, header, footer { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header { padding-top: 5.5rem; padding-bottom: 2.5rem; }
+.brand { display: flex; align-items: center; gap: .6rem; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
+.brand svg { width: 28px; height: 28px; }
+h1 {
+  font-size: clamp(2.2rem, 5.5vw, 3.6rem); line-height: 1.1; margin: 1.2rem 0 1rem;
+  letter-spacing: -.02em; max-width: 60rem;
+  background: linear-gradient(100deg, #ffffff 10%, #b9c2ff 45%, #c39bff 80%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pitch { color: var(--muted); font-size: 1.1rem; margin: 0; max-width: 50rem; }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.facts li {
+  font-size: .85rem; color: #cfd3ff; padding: .3rem .7rem; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(120, 120, 220, .08);
+}
+.buttons { display: flex; gap: .75rem; margin-top: 2rem; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: .45rem; padding: .65rem 1.15rem;
+  border-radius: 10px; font-weight: 600; font-size: .95rem; transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { text-decoration: none; transform: translateY(-2px); }
+.btn.primary { color: #0b0c1a; background: linear-gradient(100deg, #aab4ff, #c9a4ff); box-shadow: 0 6px 24px rgba(140, 120, 255, .3); }
+.btn.primary:hover { box-shadow: 0 10px 30px rgba(140, 120, 255, .45); }
+.btn.ghost { color: var(--fg); border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+.btn svg { width: 18px; height: 18px; }
+
+h2 {
+  font-size: .8rem; text-transform: uppercase; letter-spacing: .1em;
+  color: var(--faint); margin: 3rem 0 1rem; font-weight: 600;
+}
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+article {
+  position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 1.25rem 1.3rem 1.1rem; display: flex; flex-direction: column;
+  backdrop-filter: blur(8px); transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+article:hover {
+  transform: translateY(-4px); border-color: rgba(160, 170, 255, .45);
+  box-shadow: 0 12px 40px rgba(90, 80, 220, .25);
+}
+.top { display: flex; align-items: center; gap: .75rem; margin-bottom: .6rem; }
+.icon {
+  flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+  background: linear-gradient(135deg, rgba(120, 130, 255, .25), rgba(190, 120, 255, .18));
+  border: 1px solid rgba(160, 170, 255, .25);
+}
+.icon svg { width: 22px; height: 22px; stroke: #c9cfff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+h3 { margin: 0; font-size: 1.1rem; }
+h3 a { color: var(--fg); }
+article p { margin: 0 0 .9rem; color: var(--muted); flex: 1; font-size: .95rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .9rem; padding: 0; list-style: none; }
+.tags li {
+  font-size: .72rem; font-weight: 600; letter-spacing: .02em; color: #b8bfff;
+  padding: .12rem .5rem; border-radius: 6px; background: rgba(130, 140, 255, .12);
+}
+.live { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .8rem; color: var(--faint); margin: 0 0 .8rem; min-height: 1.2em; }
+.live span { display: inline-flex; align-items: center; gap: .25rem; }
+ul.links {
+  list-style: none; padding: .8rem 0 0; margin: 0; display: flex; flex-wrap: wrap; gap: .35rem 1rem;
+  font-size: .88rem; border-top: 1px solid var(--line);
+}
+code { background: var(--code); border-radius: 4px; padding: .05rem .3rem; font-size: .85em; }
+footer { color: var(--faint); font-size: .9rem; padding-top: 4rem; padding-bottom: 3rem; }
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  article, .btn { transition: none; }
+  article:hover, .btn:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 7h6"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 9h4M7 12h7"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M15 8l2 2"/></symbol>
+  <symbol id="i-helm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-router" viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01"/><path d="M8.5 9.5a5 5 0 0 1 7 0M6 7a8.5 8.5 0 0 1 12 0"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+</svg>
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3b3591"/><text x="16" y="23" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#fff">J</text></svg>
+    Jaturu
+  </div>
+  <h1>Hardened images you can verify</h1>
+  <p class="pitch">Minimal bases, non-root users and no shell where possible. Every release is scanned
+  for vulnerabilities, signed with cosign keyless and published with an SBOM and build provenance,
+  giving each image a verifiable chain of custody from commit to registry.</p>
+  <ul class="facts">
+    <li>Minimal bases</li>
+    <li>Non-root</li>
+    <li>Scanned before release</li>
+    <li>cosign keyless</li>
+    <li>SBOM included</li>
+    <li>Build provenance</li>
+    <li>amd64 and arm64</li>
+  </ul>
+  <div class="buttons">
+    <a class="btn primary" href="#projects">Browse projects</a>
+    <a class="btn ghost" href="https://github.com/Jaturu"><svg aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+  </div>
+</header>
+
+<main id="projects">
+
+<h2>Apps on Kubernetes</h2>
+<div class="grid">
+  <article data-repo="bookstack-helm">
+    <div class="top"><span class="icon"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3><a href="https://github.com/Jaturu/bookstack-helm">bookstack-helm</a></h3></div>
+    <p>Helm chart and container image for the BookStack wiki. Non-root, read-only root filesystem, works under the restricted Pod Security Standard, Gateway API or Ingress, optional MariaDB.</p>
+    <ul class="tags"><li>Helm</li><li>OCI</li><li>image</li><li>cosign</li><li>amd64</li><li>arm64</li></ul>
+    <div class="live"></div>
+    <ul class="links">
+      <li><a href="https://github.com/Jaturu/bookstack-helm">Repository</a></li>
+      <li><a href="https://jaturu.github.io/bookstack-helm/">Helm repository</a></li>
+      <li><a href="https://github.com/Jaturu/bookstack-helm/pkgs/container/bookstack">Image</a></li>
+      <li><a href="https://github.com/Jaturu/bookstack-helm/pkgs/container/charts%2Fbookstack">OCI chart</a></li>
+    </ul>
+  </article>
+  <article data-repo="glpi-helm">
+    <div class="top"><span class="icon"><svg aria-hidden="true"><use href="#i-desk"/></svg></span><h3><a href="https://github.com/Jaturu/glpi-helm">glpi-helm</a></h3></div>
+    <p>Helm chart and container image for GLPI, the IT asset management and service desk app. Non-root, read-only root filesystem, works under the restricted Pod Security Standard.</p>
+    <ul class="tags"><li>Helm</li><li>OCI</li><li>image</li><li>cosign</li><li>amd64</li><li>arm64</li></ul>
+    <div class="live"></div>
+    <ul class="links">
+      <li><a href="https://github.com/Jaturu/glpi-helm">Repository</a></li>
+      <li><a href="https://jaturu.github.io/glpi-helm/">Helm repository</a></li>
+      <li><a href="https://github.com/Jaturu/glpi-helm/pkgs/container/glpi">Image</a></li>
+      <li><a href="https://github.com/Jaturu/glpi-helm/pkgs/container/charts%2Fglpi">OCI chart</a></li>
+    </ul>
+  </article>
+  <article data-repo="phantasma">
+    <div class="top"><span class="icon"><svg aria-hidden="true"><use href="#i-key"/></svg></span><h3><a href="https://github.com/Jaturu/phantasma">phantasma</a></h3></div>
+    <p>Single sign-on for apps that do not support OpenID Connect. It signs people in with your OIDC provider, then logs them in to the app through a provisioned account. Works with UniFi OS Server.</p>
+    <ul class="tags"><li>Go</li><li>OIDC</li><li>image</li><li>cosign</li><li>amd64</li><li>arm64</li></ul>
+    <div class="live"></div>
+    <ul class="links">
+      <li><a href="https://github.com/Jaturu/phantasma">Repository</a></li>
+      <li><a href="https://github.com/Jaturu/phantasma/pkgs/container/phantasma">Image</a></li>
+    </ul>
+  </article>
+  <article data-repo="phantasma-helm">
+    <div class="top"><span class="icon"><svg aria-hidden="true"><use href="#i-helm"/></svg></span><h3><a href="https://github.com/Jaturu/phantasma-helm">phantasma-helm</a></h3></div>
+    <p>Helm chart for deploying phantasma on Kubernetes alongside your gateway and identity provider.</p>
+    <ul class="tags"><li>Helm</li><li>OCI</li></ul>
+    <div class="live"></div>
+    <ul class="links">
+      <li><a href="https://github.com/Jaturu/phantasma-helm">Repository</a></li>
+      <li><a href="https://jaturu.github.io/phantasma-helm/">Helm repository</a></li>
+      <li><a href="https://github.com/Jaturu/phantasma-helm/pkgs/container/charts%2Fphantasma">OCI chart</a></li>
+    </ul>
+  </article>
+</div>
+
+<h2>Wolfi images and MongoDB</h2>
+<div class="grid">
+  <article data-repo="mongodb-wolfi">
+    <div class="top"><span class="icon"><svg aria-hidden="true"><use href="#i-leaf"/></svg></span><h3><a href="https://github.com/Jaturu/mongodb-wolfi">mongodb-wolfi</a></h3></div>
+    <p>MongoDB 8.0 and 9.0 <code>mongod</code> and <code>mongosh</code> built from source as Wolfi apk packages with melange. Every release is tested with MongoDB's own test suites and published to a signed apk repository.</p>
+    <ul class="tags"><li>apk</li><li>melange</li><li>signed apks</li><li>amd64</li><li>arm64</li></ul>
+    <div class="live"></div>
+    <ul class="links">
+      <li><a href="https://github.com/Jaturu/mongodb-wolfi">Repository</a></li>
+      <li><a href="https://jaturu.github.io/mongodb-wolfi/">apk repository</a></li>
+      <li><a href="https://github.com/Jaturu/mongodb-wolfi/releases">Releases</a></li>
+    </ul>
+  </article>
+  <article data-repo="wolfi-images">
+    <div class="top"><span class="icon"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><h3><a href="https://github.com/Jaturu/wolfi-images">wolfi-images</a></h3></div>
+    <p>Minimal Wolfi container images built with apko for MongoDB 8.0 and 9.0, mongosh with the database tools and the OpenJDK 21 runtime. Includes a Helm chart for mongod. The images have no shell or package manager and are rebuilt only when a package in them changes.</p>
+    <ul class="tags"><li>apko</li><li>images</li><li>Helm</li><li>OCI</li><li>cosign</li><li>amd64</li><li>arm64</li></ul>
+    <div class="live"></div>
+    <ul class="links">
+      <li><a href="https://github.com/Jaturu/wolfi-images">Repository</a></li>
+      <li><a href="https://jaturu.github.io/wolfi-images/">Helm repository</a></li>
+      <li><a href="https://github.com/Jaturu?tab=packages&amp;repo_name=wolfi-images">Images</a></li>
+      <li><a href="https://github.com/Jaturu/wolfi-images/pkgs/container/charts%2Fmongod">OCI chart</a></li>
+    </ul>
+  </article>
+</div>
+
+<h2>TP-Link Omada</h2>
+<div class="grid">
+  <article data-repo="omada-controller-builder">
+    <div class="top"><span class="icon"><svg aria-hidden="true"><use href="#i-router"/></svg></span><h3><a href="https://github.com/Jaturu/omada-controller-builder">omada-controller-builder</a></h3></div>
+    <p>Container image of the TP-Link Omada SDN Controller built from TP-Link's Linux release for amd64 and arm64. Wolfi base with no shell, non-root, scanned, signed and rebuilt when TP-Link ships a new version. Includes a Helm chart.</p>
+    <ul class="tags"><li>image</li><li>Helm</li><li>OCI</li><li>cosign</li><li>amd64</li><li>arm64</li></ul>
+    <div class="live"></div>
+    <ul class="links">
+      <li><a href="https://github.com/Jaturu/omada-controller-builder">Repository</a></li>
+      <li><a href="https://jaturu.github.io/omada-controller-builder/">Helm repository</a></li>
+      <li><a href="https://github.com/Jaturu/omada-controller-builder/pkgs/container/omada-controller">Image</a></li>
+      <li><a href="https://github.com/Jaturu/omada-controller-builder/pkgs/container/charts%2Fomada-controller">OCI chart</a></li>
+    </ul>
+  </article>
+  <article data-repo="omada-release-watch">
+    <div class="top"><span class="icon"><svg aria-hidden="true"><use href="#i-radar"/></svg></span><h3><a href="https://github.com/Jaturu/omada-release-watch">omada-release-watch</a></h3></div>
+    <p>Command line tool to query stable and pre-release Omada Software Controller versions from a signed catalog and download a chosen package, checked against its recorded hash. Installs from a signed Python wheel or runs as a container.</p>
+    <ul class="tags"><li>Python</li><li>CLI</li><li>wheel</li><li>image</li><li>cosign</li><li>amd64</li><li>arm64</li></ul>
+    <div class="live"></div>
+    <ul class="links">
+      <li><a href="https://github.com/Jaturu/omada-release-watch">Repository</a></li>
+      <li><a href="https://github.com/Jaturu/omada-release-watch/pkgs/container/omada-release-watch">Image</a></li>
+      <li><a href="https://github.com/Jaturu/omada-release-watch/releases/latest">Wheel</a></li>
+    </ul>
+  </article>
+</div>
+
+</main>
+<footer>
+  All projects are on <a href="https://github.com/Jaturu">GitHub</a>.
+</footer>
+<script>
+(async () => {
+  const key = "jaturu-live-v1", ttl = 3600e3;
+  let data;
+  try {
+    const c = JSON.parse(localStorage.getItem(key) || "null");
+    if (c && Date.now() - c.t < ttl) data = c.d;
+  } catch (e) {}
+  const api = p => fetch("https://api.github.com/" + p, { headers: { Accept: "application/vnd.github+json" } })
+    .then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!data) {
+    const cards = [...document.querySelectorAll("article[data-repo]")].map(a => a.dataset.repo);
+    const repos = await api("users/Jaturu/repos?per_page=100");
+    if (!repos) return;
+    data = {};
+    await Promise.all(cards.map(async name => {
+      const r = repos.find(x => x.name === name);
+      if (!r) return;
+      let rel = await api(`repos/Jaturu/${name}/releases/latest`);
+      if (!rel) {
+        const tags = await api(`repos/Jaturu/${name}/tags?per_page=1`);
+        if (tags && tags[0]) rel = { tag_name: tags[0].name, html_url: `https://github.com/Jaturu/${name}/tree/${encodeURIComponent(tags[0].name)}` };
+      }
+      data[name] = { stars: r.stargazers_count, pushed: r.pushed_at, tag: rel && rel.tag_name, url: rel && rel.html_url };
+    }));
+    try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: data })); } catch (e) {}
+  }
+  const ago = iso => {
+    const d = (Date.now() - new Date(iso)) / 864e5;
+    if (d < 1) return "today";
+    if (d < 2) return "yesterday";
+    if (d < 30) return Math.floor(d) + " days ago";
+    if (d < 365) return Math.floor(d / 30) + " months ago";
+    return Math.floor(d / 365) + " years ago";
+  };
+  for (const a of document.querySelectorAll("article[data-repo]")) {
+    const v = data[a.dataset.repo], box = a.querySelector(".live");
+    if (!v || !box) continue;
+    const parts = [];
+    if (v.tag) parts.push(`<span><a href="${v.url}">${v.tag.replace(/[<>&"]/g, "")}</a></span>`);
+    if (v.stars > 0) parts.push(`<span>&#9733; ${Number(v.stars)}</span>`);
+    if (v.pushed) parts.push(`<span>updated ${ago(v.pushed)}</span>`);
+    box.innerHTML = parts.join("");
+  }
+})();
+</script>
+</body>
+</html>
